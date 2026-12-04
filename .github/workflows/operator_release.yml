@@ -76,7 +76,7 @@ jobs:
         run: make build-installer IMG=${{ env.IMAGE_NAME }}:${{ steps.version.outputs.VERSION }}
 
       - name: Attach installer to GitHub Release
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v3
         with:
           files: operator/dist/install.yaml
 
@@ -84,7 +84,7 @@ jobs:
         # Skip for pre-releases: an rc/alpha/beta must not repoint the stable
         # "operator-latest" alias (or its install.yaml) at a pre-release build.
         if: steps.version.outputs.IS_PRERELEASE == 'false'
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v3
         with:
           tag_name: operator-latest
           name: "Operator Latest (${{ steps.version.outputs.VERSION }})"
